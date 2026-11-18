@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Tugas Praktikum 5 - Desain UI/UX Pem Web</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0d9488;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 30px 20px 60px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Header Banner */
+        .hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 35px 30px;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.25);
+            margin-bottom: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .hero-info h1 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .hero-info p {
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        .hero-badge {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Section Headings */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 35px 0 18px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .section-title .badge-num {
+            background-color: var(--primary);
+            color: white;
+            font-size: 13px;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        /* Task Cards Grid */
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -3px rgba(0, 0, 0, 0.08);
+            border-color: #cbd5e1;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .file-tag {
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 12px;
+            background: #f1f5f9;
+            color: #334155;
+            padding: 4px 8px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            font-weight: 600;
+        }
+
+        .badge-status {
+            font-size: 11px;
+            background: #dcfce7;
+            color: #15803d;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 12px;
+        }
+
+        .card h3 {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            flex-grow: 1;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9px 16px;
+            font-size: 13.5px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 7px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background-color: #f1f5f9;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e2e8f0;
+            color: #1e293b;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <header class="hero">
+            <div class="hero-info">
+                <h1>Praktikum 5: CSS Box, Positioning & FlexBox</h1>
+                <p>Mata Kuliah Desain UI/UX Pemrograman Web - STT Terpadu Nurul Fikri</p>
+            </div>
+            <div class="hero-badge">Status: Lengkap (9 Halaman)</div>
+        </header>
+
+        <!-- Bagian A: CSS Box dan Positioning -->
+        <div class="section-title">
+            <span class="badge-num">Bagian A</span>
+            <span>Implementasi CSS Box dan Positioning</span>
+        </div>
+        <div class="task-grid">
+            <!-- Tugas 1: cssbox1.html -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="file-tag">cssbox1.html</span>
+                    <span class="badge-status">&#10003; Selesai</span>
+                </div>
+                <h3>1. Box & Positioning (Gambar 1)</h3>
+                <p>Halaman browser mockup Moqzilla dengan 4 kotak vertikal berwarna (kuning, oranye, hijau muda, cyan) sesuai instruksi Gambar 1 modul.</p>
+                <div class="card-actions">
+                    <a href="cssbox1.html" class="btn btn-primary" target="_blank">Buka Halaman &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Tugas 2: cssbox1_image.html -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="file-tag">cssbox1_image.html</span>
+                    <span class="badge-status">&#10003; Selesai</span>
+                </div>
+                <h3>2. Modifikasi Box Gambar (Gambar 2)</h3>
+                <p>Modifikasi 4 kotak dengan memasukkan gambar burung (burung1.png s/d burung4.png) ke dalam elemen div sesuai Gambar 2 modul.</p>
+                <div class="card-actions">
+                    <a href="cssbox1_image.html" class="btn btn-primary" target="_blank">Buka Halaman &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Tugas 3: cssbox2.html -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="file-tag">cssbox2.html</span>
+                    <span class="badge-status">&#10003; Selesai</span>
+                </div>
+                <h3>3. Layout CSS Box 2 (Gambar 3)</h3>
+                <p>Implementasi layout kotak hijau atas penuh, 2 kotak kuning di kolom kiri, serta kotak oranye dan cyan di kolom kanan sesuai Gambar 3 modul.</p>
+                <div class="card-actions">
+                    <a href="cssbox2.html" class="btn btn-primary" target="_blank">Buka Halaman &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Tugas 4: cssbox3.html -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="file-tag">cssbox3.html</span>
+                    <span class="badge-status">&#10003; Selesai</span>
+                </div>
+                <h3>4. Layout CSS Box 3 (Gambar 4)</h3>
+                <p>Layout kotak kombinasi 3 baris: atas (kuning + oranye), tengah (hijau + abu-abu besar + cyan), dan bawah (biru tua penuh) sesuai Gambar 4 modul.</p>
+                <div class="card-actions">
+                    <a href="cssbox3.html" class="btn btn-primary" target="_blank">Buka Halaman &rarr;</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bagian B: CSS Layout FlexBox -->
+        <div class="section-title">
+            <span class="badge-num">Bagian B</span>
+            <span>Implementasi Layout FlexBox</span>
+        </div>
+        <div class="task-grid">
+            <!-- Tugas 5: flexbox1.html -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="file-tag">flexbox1.html</span>
+                    <span class="badge-status">&#10003; Selesai</span>
+                </div>
+                <h3>5. Header Nav STT-NF (Gambar 5)</h3>
+                <p>Header navigasi flexbox dengan logo STT-NF di kiri (margin-right: auto) dan menu di kanan, serta daftar program studi STT-NF.</p>
+                <div class="card-actions">
+                    <a href="flexbox1.html" class="btn btn-primary" target="_blank">Buka Halaman &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Tugas 6: flexbox2.html -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="file-tag">flexbox2.html</span>
+                    <span class="badge-status">&#10003; Selesai</span>
+                </div>
+                <h3>6. Layout FlexBox 2 (Gambar 6)</h3>
+                <p>Desain layout flexbox 3 kolom: Header kuning, tengah (Article putih, Aside pink, Nav cyan toska), dan Footer kuning sesuai Gambar 6 modul.</p>
+                <div class="card-actions">
+                    <a href="flexbox2.html" class="btn btn-primary" target="_blank">Buka Halaman &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Tugas 7: flexbox3.html -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="file-tag">flexbox3.html</span>
+                    <span class="badge-status">&#10003; Selesai</span>
+                </div>
+                <h3>7. Galeri Foto FlexBox (Gambar 7)</h3>
+                <p>Representative Flex Layout: penataan foto responsif dengan Flexbox pola 3 foto - 2 foto lebar - 3 foto dengan bingkai rounded border tebal.</p>
+                <div class="card-actions">
+                    <a href="flexbox3.html" class="btn btn-primary" target="_blank">Buka Halaman &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Tugas 8: flexbox4a.html -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="file-tag">flexbox4a.html</span>
+                    <span class="badge-status">&#10003; Selesai</span>
+                </div>
+                <h3>8. Layout FlexBox 4 (a) - Gambar 8a</h3>
+                <p>Layout dengan Sidebar Nav di sisi kiri penuh (pink muda), berdampingan dengan kolom kanan (Header, Article + Aside, Footer).</p>
+                <div class="card-actions">
+                    <a href="flexbox4a.html" class="btn btn-primary" target="_blank">Buka Halaman &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Tugas 9: flexbox4b.html -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="file-tag">flexbox4b.html</span>
+                    <span class="badge-status">&#10003; Selesai</span>
+                </div>
+                <h3>9. Layout FlexBox 4 (b) - Gambar 8b</h3>
+                <p>Layout container toska pastel dengan Aside di kiri dan Card Article merah/coral di kanan yang memuat 3 sub-kotak Image berjejer horizontal.</p>
+                <div class="card-actions">
+                    <a href="flexbox4b.html" class="btn btn-primary" target="_blank">Buka Halaman &rarr;</a>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; Praktikum Desain UI/UX Pemrograman Web &bull; STT Terpadu Nurul Fikri</p>
+        </footer>
+    </div>
+</body>
+</html>
